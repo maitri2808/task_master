@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TaskMaster — Glass Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>TaskMaster</h1>
+        <p class="muted">Glass Dashboard</p>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" data-view="dashboard">Overview</button>
+        <button class="menu-item" data-view="tasks">Tasks</button>
+        <button class="menu-item" data-view="notes">Notes</button>
+        <button class="menu-item" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <small class="muted">Logged in as</small>
+        <div class="user">Maitri • Fresher</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <input id="global-search" placeholder="Search tasks, tags..." aria-label="Search" />
+        </div>
+        <div class="top-actions">
+          <button id="btn-theme" class="icon-btn" title="Toggle theme">Theme</button>
+          <button id="btn-add" class="btn small">+ New Task</button>
+        </div>
+      </header>
+
+      <section class="container" id="dashboard-view">
+        <div class="grid">
+          <div class="card glass stats-card">
+            <h3>Progress</h3>
+            <div class="progress-wrap">
+              <svg viewBox="0 0 36 36" class="circular-chart">
+                <path class="circle-bg"
+                  d="M18 2.0845
+                     a 15.9155 15.9155 0 0 1 0 31.831
+                     a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path id="progress-circle" class="circle"
+                  stroke-dasharray="0, 100"
+                  d="M18 2.0845
+                     a 15.9155 15.9155 0 0 1 0 31.831
+                     a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <text x="18" y="20.35" class="percentage">0%</text>
+              </svg>
+              <div class="stats-meta">
+                <p class="muted">Completed tasks</p>
+                <h2 id="completed-count">0 / 0</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="card glass recent-card">
+            <h3>Recent Tasks</h3>
+            <ul id="recent-list" class="recent-list"></ul>
+          </div>
+
+          <div class="card glass calendar-card">
+            <h3>Upcoming</h3>
+            <ul id="upcoming-list" class="upcoming-list"></ul>
+          </div>
+
+          <div class="card glass tips-card">
+            <h3>Tips</h3>
+            <p class="muted">Use tags and priorities. Try dragging tasks in the Tasks view to reorder them.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container hidden" id="tasks-view">
+        <div class="panel glass">
+          <form id="task-form" class="task-form" autocomplete="off">
+            <input id="task-title" placeholder="What will you do today?" required />
+            <select id="task-priority" aria-label="Priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <input id="task-due" type="date" />
+            <input id="task-tag" placeholder="Tag (e.g., study, frontend)" />
+            <button type="submit" class="btn">Add Task</button>
+          </form>
+
+          <div class="controls-row">
+            <div class="filters">
+              <button class="filter active" data-filter="all">All</button>
+              <button class="filter" data-filter="active">Active</button>
+              <button class="filter" data-filter="completed">Completed</button>
+            </div>
+            <div class="sorts">
+              <label class="muted">Sort:</label>
+              <select id="sort-by">
+                <option value="created">Newest</option>
+                <option value="due">Due Date</option>
+                <option value="priority">Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <ul id="task-list" class="task-list" draggable="true"></ul>
+        </div>
+      </section>
+
+      <section class="container hidden" id="notes-view">
+        <div class="card glass">
+          <h3>Quick Notes</h3>
+          <textarea id="note-input" placeholder="Jot down ideas..."></textarea>
+          <div class="notes-grid" id="notes-grid"></div>
+        </div>
+      </section>
+
+      <section class="container hidden" id="settings-view">
+        <div class="card glass">
+          <h3>Settings</h3>
+          <div class="setting-item">
+            <label>Theme</label>
+            <select id="theme-select">
+              <option value="glass">Glass (default)</option>
+              <option value="neon">Neon</option>
+            </select>
+          </div>
+          <p class="muted">Settings persist locally.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class="muted">Made with ♥ — TaskMaster Glass Dashboard</p>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="edit-dialog" class="dialog">
+    <form method="dialog" id="edit-form">
+      <h3>Edit Task</h3>
+      <input id="edit-title" required />
+      <select id="edit-priority"><option>low</option><option>medium</option><option>high</option></select>
+      <input id="edit-due" type="date" />
+      <input id="edit-tag" placeholder="Tag" />
+      <menu>
+        <button id="save-edit" class="btn">Save</button>
+        <button id="cancel-edit" class="btn muted">Cancel</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
